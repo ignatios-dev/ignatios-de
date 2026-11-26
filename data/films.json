@@ -1,5 +1,47 @@
 [
   {
+    "id": "letterboxd-watch-1602758957",
+    "slug": "wild-horse-nine-2026-11-25",
+    "title": "Wild Horse Nine",
+    "year": 2026,
+    "watchedDate": "2026-11-25",
+    "rating": 5,
+    "rewatch": false,
+    "liked": true,
+    "reviewHtml": null,
+    "containsSpoilers": false,
+    "letterboxdUrl": "https://letterboxd.com/grenzdebil/film/wild-horse-nine/",
+    "letterboxdPoster": "https://a.ltrbxd.com/resized/film-poster/8/0/2/6/3/2/802632-wild-horse-nine-0-600-0-900-crop.jpg?v=eade7a541c",
+    "tmdbId": 891621,
+    "tmdb": {
+      "title": "Wild Horse Nine",
+      "originalTitle": "Wild Horse Nine",
+      "overview": "Kurz vor dem Militär-Putsch in Chile im Jahr 1973 werden die CIA-Agenten Chris und Lee von ihrem Büroleiter MJ von Santiago auf die Osterinsel entsandt. Vor dem Hintergrund der ikonischen Skulpturen der Insel ringen die langjährigen Partner mit ihrer dunklen Vergangenheit und aktuellen Verschwörungen. Dabei droht Chris’ neu gefundene Freundschaft mit zwei rebellischen Studentinnen die Reise aller in dieses abgelegene Paradies völlig aus dem Ruder laufen zu lassen.",
+      "tagline": null,
+      "runtime": 117,
+      "genres": [
+        "Komödie",
+        "Krimi",
+        "Thriller"
+      ],
+      "directors": [
+        "Martin McDonagh"
+      ],
+      "cast": [
+        "John Malkovich",
+        "Sam Rockwell",
+        "Steve Buscemi",
+        "Mariana di Girolamo",
+        "Ailín Salas",
+        "Parker Posey"
+      ],
+      "posterPath": "/wBMhiwn8JpZ0oMox5OCGvEaCDwX.jpg",
+      "backdropPath": "/3uLA0ujne91bkzFStZICCYeqhnt.jpg",
+      "voteAverage": 7.918,
+      "trailerKey": "7JEuh1n-WpI"
+    }
+  },
+  {
     "id": "letterboxd-review-1554363345",
     "slug": "full-metal-jacket-2026-10-25",
     "title": "Full Metal Jacket",
