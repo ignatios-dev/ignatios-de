@@ -1,5 +1,46 @@
 [
   {
+    "id": "letterboxd-review-1623350455",
+    "slug": "you-can-see-everything-2026-12-10",
+    "title": "You Can See Everything",
+    "year": 2026,
+    "watchedDate": "2026-12-10",
+    "rating": 5,
+    "rewatch": false,
+    "liked": true,
+    "reviewHtml": "<p>Wahrheiten und wer sie wie definiert und präsentiert.</p>",
+    "containsSpoilers": false,
+    "letterboxdUrl": "https://letterboxd.com/grenzdebil/film/you-can-see-everything/",
+    "letterboxdPoster": "https://a.ltrbxd.com/resized/film-poster/1/6/2/9/4/4/3/1629443-you-can-see-everything-0-600-0-900-crop.jpg?v=84f6724d74",
+    "tmdbId": 1765072,
+    "tmdb": {
+      "title": "You Can See Everything",
+      "originalTitle": "You Can See Everything",
+      "overview": "34 Tage vor ihrer Inhaftierung lädt die berüchtigte Theranos-Gründerin Elizabeth Holmes ein skeptisches Filmteam ein, jeden ihrer Schritte zu dokumentieren. Was als intimes Porträt beginnt, entwickelt sich zu einer nervenaufreibenden dreijährigen Reise.",
+      "tagline": null,
+      "runtime": 175,
+      "genres": [
+        "Dokumentarfilm"
+      ],
+      "directors": [
+        "Nathan Fielder",
+        "Lance Oppenheim"
+      ],
+      "cast": [
+        "Elizabeth Holmes",
+        "Nathan Fielder",
+        "Billy Evans",
+        "Amanda Seyfried",
+        "Christopher Abbott",
+        "Lance Oppenheim"
+      ],
+      "posterPath": "/7fih2yJFDC9lABbjw44EUjVEkGJ.jpg",
+      "backdropPath": "/fnIcdPVaO4JAzfLhv8OVEqFK6a7.jpg",
+      "voteAverage": 8.324,
+      "trailerKey": "rD0gIlrClP8"
+    }
+  },
+  {
     "id": "letterboxd-watch-1602758957",
     "slug": "wild-horse-nine-2026-11-25",
     "title": "Wild Horse Nine",
