@@ -1,5 +1,47 @@
 [
   {
+    "id": "letterboxd-review-1626586548",
+    "slug": "backrooms-2026-2026-12-12",
+    "title": "Backrooms",
+    "year": 2026,
+    "watchedDate": "2026-12-12",
+    "rating": 4,
+    "rewatch": false,
+    "liked": true,
+    "reviewHtml": "<p>Nachts im Wallmarkt. Ich mag das Konzept werde aber irgendwie mit den Charakteren nicht warm 🫠</p>",
+    "containsSpoilers": false,
+    "letterboxdUrl": "https://letterboxd.com/grenzdebil/film/backrooms-2026/",
+    "letterboxdPoster": "https://a.ltrbxd.com/resized/film-poster/9/7/6/4/1/9/976419-backrooms-2026-0-600-0-900-crop.jpg?v=f7a99e3fc8",
+    "tmdbId": 1083381,
+    "tmdb": {
+      "title": "Backrooms",
+      "originalTitle": "Backrooms",
+      "overview": "Kahle, verschachtelte Büroflure, endlose beige-gelbe Wände, ein unaufhörliches, unerträglich lautes Surren von Leuchtstoffröhren: Die „Backrooms“ beschreiben eine neue Art von Albtraum, eine menschenleere Parallelwelt sich wiederholender, fensterloser Stockwerke, die unsere Realität auf den ersten Blick spiegelt und sich ihr doch mit jedem Schritt weiter entzieht. Verstörend verlassen wirken die labyrinthischen Räume, doch allein ist man dort nicht...",
+      "tagline": null,
+      "runtime": 111,
+      "genres": [
+        "Horror",
+        "Mystery",
+        "Science Fiction"
+      ],
+      "directors": [
+        "Kane Parsons"
+      ],
+      "cast": [
+        "Chiwetel Ejiofor",
+        "Renate Reinsve",
+        "Finn Bennett",
+        "Lukita Maxwell",
+        "Mark Duplass",
+        "Avan Jogia"
+      ],
+      "posterPath": "/nsp6DZb0Z2CAHcaRTsw2kwsN6ul.jpg",
+      "backdropPath": "/QNE9Ihuas4duMHJYGQgAcuRtXz.jpg",
+      "voteAverage": 6.976,
+      "trailerKey": "3Q0v8vyN3Z4"
+    }
+  },
+  {
     "id": "letterboxd-review-1623350455",
     "slug": "you-can-see-everything-2026-12-10",
     "title": "You Can See Everything",
