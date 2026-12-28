@@ -1,5 +1,45 @@
 [
   {
+    "id": "letterboxd-review-1660135319",
+    "slug": "heart-of-the-beast-2026-2026-12-28",
+    "title": "Heart of the Beast",
+    "year": 2026,
+    "watchedDate": "2026-12-28",
+    "rating": 3,
+    "rewatch": false,
+    "liked": true,
+    "reviewHtml": "<p>Musste hart flennen ❤️</p>",
+    "containsSpoilers": false,
+    "letterboxdUrl": "https://letterboxd.com/grenzdebil/film/heart-of-the-beast-2026/",
+    "letterboxdPoster": "https://a.ltrbxd.com/resized/film-poster/1/1/4/7/4/6/8/1147468-heart-of-the-beast-2026-0-600-0-900-crop.jpg?v=9503afe033",
+    "tmdbId": 1263337,
+    "tmdb": {
+      "title": "Eiserne Wildnis – Heart of the Beast",
+      "originalTitle": "Heart of the Beast",
+      "overview": "Ein ehemaliger Soldat der Army Special Forces und sein pensionierter Kampfhund kämpfen ums Überleben, nachdem sie tief in der gnadenlosen Wildnis Alaskas einen verheerenden Flugzeugabsturz erlitten haben. Das Duo muss sich durch das raue Gelände kämpfen, um in die Zivilisation zurückzukehren, während es gegen die Elemente und seine eigenen inneren Dämonen ankämpft.",
+      "tagline": "Nur gemeinsam haben sie eine Chance.",
+      "runtime": 101,
+      "genres": [
+        "Abenteuer",
+        "Thriller"
+      ],
+      "directors": [
+        "David Ayer"
+      ],
+      "cast": [
+        "Brad Pitt",
+        "J.K. Simmons",
+        "Anna Lambe",
+        "Justin Melnick",
+        "Shaun DeZern"
+      ],
+      "posterPath": "/83uiRdaHBBtgDF0fuHVrr6mVFSZ.jpg",
+      "backdropPath": "/yE766yhgg98tKwTKd8CyNvAtmn6.jpg",
+      "voteAverage": 7.892,
+      "trailerKey": "PwwmuKzIvmo"
+    }
+  },
+  {
     "id": "letterboxd-review-1633628617",
     "slug": "until-dawn-2025-2026-12-16",
     "title": "Until Dawn",
