@@ -100,7 +100,17 @@ export function createPosterView({ dialog, light, scroll, body }) {
     dialog.style.setProperty("--film", dimmed(film.color));
     const figure = el("figure", "poster");
     if (film.poster) {
-      figure.append(image(film.poster, `Filmplakat: ${film.title}`, () => figure.replaceChildren(textPoster(film))));
+      const img = image(film.poster, `Filmplakat: ${film.title}`, () => {
+        figure.style.aspectRatio = "";
+        figure.replaceChildren(textPoster(film));
+      });
+      // Rahmen ans echte Format anpassen: unbeschnitten und ohne Streifen
+      const fit = () => {
+        if (img.naturalWidth) figure.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
+      };
+      if (img.complete) fit();
+      else img.addEventListener("load", fit, { once: true });
+      figure.append(img);
     } else {
       figure.append(textPoster(film));
     }

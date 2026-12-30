@@ -77,6 +77,12 @@ export function createDeck({ view, deck, onSwipe, prefersReducedMotion }) {
   async function land(slot, { fill, whole }) {
     place(slot, REST);
     deck.style.transform = whole;
+    // Die übrigen Karten verschwinden, sonst schauen ihre Kanten hervor
+    cards.forEach((card, i) => {
+      if (i === slot) return;
+      card.style.opacity = 0;
+      card.animate({ opacity: [1, 1, 0] }, { duration: 420, easing: "linear" });
+    });
     deck.animate({ transform: [fill, whole] }, { duration: 620, easing: "cubic-bezier(.2,.8,.2,1)" });
     await cards[slot].animate(
       [
@@ -130,6 +136,7 @@ export function createDeck({ view, deck, onSwipe, prefersReducedMotion }) {
     view.classList.remove("is-playing");
     deck.style.transform = "";
     cards.forEach((card, i) => {
+      card.style.opacity = "";
       card.style.transform = i === top ? REST : messy();
     });
   }
