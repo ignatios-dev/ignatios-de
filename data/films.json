@@ -1,5 +1,47 @@
 [
   {
+    "id": "letterboxd-review-1666342658",
+    "slug": "dune-part-three-2026-12-30",
+    "title": "Dune: Part Three",
+    "year": 2026,
+    "watchedDate": "2026-12-30",
+    "rating": 3.5,
+    "rewatch": false,
+    "liked": false,
+    "reviewHtml": "<p>Good ending for the trilogy but pacing and context is hard. It feels marvel-like in the end which I disliked but it looks fantastic and I love the dune lore and great cinema experience even when the end was a bit tough and I wanted the film to end 😂</p>",
+    "containsSpoilers": false,
+    "letterboxdUrl": "https://letterboxd.com/grenzdebil/film/dune-part-three/",
+    "letterboxdPoster": "https://a.ltrbxd.com/resized/film-poster/1/0/5/7/4/6/1/1057461-dune-part-three-0-600-0-900-crop.jpg?v=f577c5b9e7",
+    "tmdbId": 1170608,
+    "tmdb": {
+      "title": "Dune: Part Three",
+      "originalTitle": "Dune: Part Three",
+      "overview": "Fast zwei Jahrzehnte, nachdem Paul Atreides als skrupelloser Imperator die Macht über das Universum übernommen hat, sieht er sich nun mit den Folgen seiner Herrschaft konfrontiert: Alte Verbündete kehren zurück, schreckliche neue Bedrohungen erheben sich – und in jedem Schatten lauert Verrat. Geplagt von Visionen vom Untergang des Imperiums und von der Rückkehr seiner längst verlorenen Liebe gerät Paul immer tiefer in eine weitreichende Verschwörung, in der Chani eine entscheidende Rolle zu spielen scheint. Während sich eine Rebellion anbahnt und die Feinde immer näher rücken, muss sich Paul mit dem wahren Preis der Macht und dem Schicksal derer auseinandersetzen, die er am meisten liebt.",
+      "tagline": "Vergib mir, alles was ich getan habe.",
+      "runtime": 150,
+      "genres": [
+        "Science Fiction",
+        "Drama",
+        "Action"
+      ],
+      "directors": [
+        "Denis Villeneuve"
+      ],
+      "cast": [
+        "Timothée Chalamet",
+        "Zendaya",
+        "Jason Momoa",
+        "Florence Pugh",
+        "Anya Taylor-Joy",
+        "Robert Pattinson"
+      ],
+      "posterPath": "/7JcLIa7aK0UOahsevVwW9bGRgiE.jpg",
+      "backdropPath": "/Ab0xvjvnZIbqKUItfX08jf1qH17.jpg",
+      "voteAverage": 7.408,
+      "trailerKey": "OByq4ZRwZLM"
+    }
+  },
+  {
     "id": "letterboxd-review-1660135319",
     "slug": "heart-of-the-beast-2026-2026-12-28",
     "title": "Heart of the Beast",
