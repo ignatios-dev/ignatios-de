@@ -51,8 +51,8 @@ export default function Datenschutz() {
 
           <h2 className={h2}>3. Aufruf der Website</h2>
           <p className={p}>
-            Die Website liegt bei <Offen>Name und Anschrift des Hosters</Offen>. Beim Aufruf verarbeitet der Server
-            technisch notwendige Zugriffsdaten: IP-Adresse, Zeitpunkt, aufgerufene Adresse und Angaben zum Browser. Das
+            Die Website liegt bei der Alphadat EDV-Service GmbH, Frankenweg 58, 77767 Appenweier. Beim Aufruf verarbeitet
+            der Server technisch notwendige Zugriffsdaten: IP-Adresse, Zeitpunkt, aufgerufene Adresse und Angaben zum Browser. Das
             ist nötig, um die Seite auszuliefern und vor Angriffen zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Die
             Protokolle werden nach <Offen>Dauer der Speicherung</Offen> gelöscht.
           </p>
