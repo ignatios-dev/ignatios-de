@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Filmrad — ignatios.de</title>
+  <meta name="description" content="Keine Ahnung, was ihr schauen sollt? Kategorie wählen, am Rad drehen, Film ab.">
+  <meta name="theme-color" content="#200f12">
+  <link rel="canonical" href="https://ignatios.de/filmrad/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Filmrad — ignatios.de">
+  <meta property="og:description" content="Kategorie wählen, am Rad drehen, Film ab.">
+  <meta property="og:url" content="https://ignatios.de/filmrad/">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/league-gothic-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/filmrad.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="/"><span class="logo-mark" aria-hidden="true"></span><span>ignatios<b>.</b>de</span></a>
+    <a class="top-link" href="/filme/">Meine Filme</a>
+  </header>
+
+  <main>
+    <h1>Was läuft heute?</h1>
+
+    <fieldset class="chips" id="chips">
+      <legend class="sr-only">Kategorie</legend>
+    </fieldset>
+
+    <section class="stage" id="stage" aria-label="Glücksrad">
+      <p class="marquee" id="marquee" aria-hidden="true"></p>
+      <div class="view" id="view">
+        <div class="beam" aria-hidden="true"></div>
+        <div class="disc" id="disc" aria-hidden="true"></div>
+        <div class="shade" aria-hidden="true"></div>
+        <svg class="pointer" id="pointer" viewBox="0 0 44 60" aria-hidden="true">
+          <path d="M5 3h34v24L22 56 5 27z"/><circle cx="22" cy="17" r="5"/>
+        </svg>
+        <div class="empty" id="empty" hidden>
+          <p id="empty-text"></p>
+          <button class="button" id="empty-action" type="button"></button>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="button button-spin" id="spin" type="button">Drehen</button>
+        <button class="button button-quiet" id="shuffle" type="button">Neu mischen</button>
+      </div>
+    </section>
+
+    <section class="list" aria-labelledby="list-title">
+      <h2 id="list-title">Auf dem Rad</h2>
+      <ol id="films"></ol>
+      <p class="seen" id="seen" hidden><span id="seen-text"></span>
+        <button class="link" id="seen-clear" type="button">Gemerkte löschen</button></p>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Prototyp mit erfundenen Beispielfilmen.</strong> Echte Filme kommen im nächsten Schritt von TMDB.</p>
+    <nav aria-label="Rechtliches">
+      <a href="/impressum/">Impressum</a>
+      <span class="todo">Datenschutz (Seite fehlt noch)</span>
+    </nav>
+  </footer>
+
+  <p class="sr-only" id="live" aria-live="polite"></p>
+  <noscript><p class="noscript">Das Filmrad braucht JavaScript, um sich zu drehen.</p></noscript>
+
+  <dialog class="result" id="result" aria-labelledby="result-title">
+    <div class="result-light" id="result-light"></div>
+    <div class="result-scroll" id="result-scroll">
+      <button class="result-close" id="result-close" type="button" aria-label="Schließen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+      <article id="result-body"></article>
+    </div>
+    <div class="result-actions">
+      <button class="act act-main" id="again" type="button">Nochmal drehen</button>
+      <button class="act" id="mark-seen" type="button">Schon gesehen</button>
+      <button class="act" id="share" type="button">Teilen</button>
+      <p class="share-note" id="share-note" role="status"></p>
+    </div>
+  </dialog>
+</body>
+</html>

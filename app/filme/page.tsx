@@ -23,7 +23,7 @@ export default function Filme() {
         <h1 className="text-[30px] md:text-[52px] font-bold tracking-[-0.02em] mb-5 md:mb-7">
           Zuletzt gesehen
         </h1>
-        <p className="text-[18px] leading-[1.7] text-secondary max-w-[680px] mb-12 md:mb-[60px]">
+        <p className="text-[18px] leading-[1.7] text-secondary max-w-[680px] mb-7">
           Was bei mir über den Bildschirm (oder die Kinoleinwand) läuft — mit Bewertung und ein paar Worten dazu.
           Wird automatisch aus meinem{" "}
           <a href="https://letterboxd.com/grenzdebil/" className="font-semibold underline">
@@ -31,6 +31,12 @@ export default function Filme() {
           </a>{" "}
           übernommen.
         </p>
+        <a
+          href="/filmrad/"
+          className="inline-block bg-accent text-white nb-border nb-shadow-sm nb-press rounded-xl px-5 py-3 mb-12 md:mb-[60px] font-semibold hover:text-white"
+        >
+          Keine Idee für heute Abend? Dreh am Filmrad →
+        </a>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-5 gap-y-9 md:gap-x-7">
