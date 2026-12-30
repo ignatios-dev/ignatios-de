@@ -1,3 +1,4 @@
+import { setupChipBar } from "./chip-bar.js";
 import { CATEGORIES, DECK_SIZE, MIN_CARDS } from "./config.js";
 import { CsvError, readWatched } from "./csv-import.js";
 import { loadCategory } from "./data.js";
@@ -22,6 +23,7 @@ const deck = createDeck({
   onSwipe: (direction) => draw({ swiped: direction }),
 });
 
+const chipBar = setupChipBar($("chips"), prefersReducedMotion);
 let isWatched = createMatcher(watchedEntries());
 const unseen = () => withoutSeen(state.all, seenIds(), isWatched);
 const pool = () => (state.showSeen ? state.all : unseen());
@@ -115,6 +117,7 @@ async function importCsv() {
 async function selectCategory(id) {
   const request = ++state.request;
   state.category = id;
+  chipBar.reveal();
   try {
     const films = await loadCategory(id);
     if (request !== state.request) return; // inzwischen wurde etwas anderes gewählt
@@ -199,7 +202,7 @@ async function start() {
     chip.append(input, el("span", "", label));
     $("chips").append(chip);
   }
-  document.querySelector(".chip input:checked").parentElement.scrollIntoView({ block: "nearest", inline: "center" });
+  chipBar.reveal(false);
   await selectCategory(state.category);
   const film = known && state.all.find((entry) => String(entry.tmdbId) === id);
   if (film) openPoster(film);

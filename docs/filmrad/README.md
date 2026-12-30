@@ -68,6 +68,7 @@ Die Felder unter `query` sind Parameter von [TMDB Discover](https://developer.th
 | `data.js` | Lädt die JSON-Dateien |
 | `selection.js` | Auslosung und Stapel, ohne DOM |
 | `deck-timing.js`, `deck.js` | Zeitablauf und Animation des Stapels |
+| `chip-bar.js` | Scrollbare Genre-Leiste |
 | `poster.js` | Plakat-Ansicht |
 | `csv-import.js`, `title-match.js` | Letterboxd-CSV lesen und abgleichen, ohne DOM |
 | `storage.js` | localStorage |
