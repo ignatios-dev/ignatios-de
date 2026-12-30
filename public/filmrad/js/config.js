@@ -2,7 +2,7 @@
 // Kategorien, scripts/filmrad/build.mjs zusätzlich die TMDB-Abfragen dazu.
 
 /** So viele Filme holt der Build je Kategorie. */
-export const FILMS_PER_CATEGORY = 60;
+export const FILMS_PER_CATEGORY = 100;
 
 /** Gilt für jede Abfrage: keine Adult-Titel, keine Kurzfilme, Dokus, Konzerte oder TV-Filme. */
 export const BASE_QUERY = {
