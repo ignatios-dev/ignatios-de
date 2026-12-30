@@ -30,8 +30,8 @@
     </fieldset>
 
     <section class="stage" id="stage" aria-label="Filmstapel">
-      <p class="marquee" id="marquee" aria-hidden="true"></p>
       <div class="view" id="view">
+        <div class="curtain" aria-hidden="true"></div>
         <div class="beam" aria-hidden="true"></div>
         <div class="deck" id="deck" aria-hidden="true"></div>
         <div class="empty" id="empty" hidden>
@@ -45,12 +45,8 @@
       </div>
     </section>
 
-    <section class="list" aria-labelledby="list-title">
-      <h2 id="list-title">Im Stapel</h2>
-      <ol id="films"></ol>
-      <p class="seen" id="seen" hidden><span id="seen-text"></span>
-        <button class="link" id="seen-toggle" type="button"></button></p>
-    </section>
+    <p class="seen" id="seen" hidden><span id="seen-text"></span>
+      <button class="link" id="seen-toggle" type="button"></button></p>
 
     <details class="import">
       <summary>Gesehene Filme ausblenden</summary>

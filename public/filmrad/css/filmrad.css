@@ -11,7 +11,7 @@
   --dim: #a9adb7;
   --ink: var(--text);
   --blue: oklch(0.52 0.19 258); /* Akzent von ignatios.de */
-  --poster: clamp(140px, min(58vw, 31svh), 232px);
+  --poster: clamp(150px, min(80vw, (100svh - 252px) * 2 / 3), 420px); /* füllt, was Kopf und Knöpfe übrig lassen */
   --display: "League Gothic", "Arial Narrow", Impact, sans-serif;
   --body: "Space Grotesk", system-ui, sans-serif;
 }
@@ -35,7 +35,7 @@ a { color: inherit; }
 .top-link { font-size: 15px; color: var(--dim); }
 .top-link:hover { color: var(--text); }
 
-h1 { margin: 0; padding: 0 16px; font: 400 clamp(38px, 11.5vw, 72px)/0.95 var(--display); text-transform: uppercase; text-align: center; color: var(--text); text-wrap: balance; }
+h1 { margin: 0; padding: 0 16px; font: 400 clamp(34px, 9vw, 52px)/0.95 var(--display); text-transform: uppercase; text-align: center; color: var(--text); text-wrap: balance; }
 
 /* Kategorien */
 .chips { display: flex; gap: 8px; min-width: 0; margin: 10px 0 0; padding: 4px 16px 8px; border: 0; overflow-x: auto; scrollbar-width: none; scroll-padding: 16px; }
@@ -50,12 +50,15 @@ h1 { margin: 0; padding: 0 16px; font: 400 clamp(38px, 11.5vw, 72px)/0.95 var(--
 
 /* Bühne */
 .stage { position: relative; }
-.marquee { position: relative; z-index: 1; text-shadow: 0 2px 8px var(--ground); display: flex; align-items: center; justify-content: center; height: 40px; margin: 2px 0 0; padding: 0 12px; font: 400 clamp(25px, 7.4vw, 38px)/1 var(--display); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; color: var(--text); }
-.view { position: relative; display: grid; place-items: center; height: calc(var(--poster) * 1.5 + 44px); overflow-x: clip; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.view { position: relative; display: grid; place-items: center; height: calc(var(--poster) * 1.5 + 32px); overflow-x: clip; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
 .view:active { cursor: grabbing; }
-.beam { position: absolute; pointer-events: none; width: calc(var(--poster) * 2.6); aspect-ratio: 1; left: 50%; top: 50%; translate: -50% -50%; background: radial-gradient(closest-side, rgb(255 226 173 / .5), transparent); opacity: .45; }
+/* Während des Ziehens liegt die Bühne über der ganzen Seite */
+.is-playing { z-index: 10; cursor: default; }
+.curtain { position: fixed; inset: 0; background: #050608; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.is-playing .curtain { opacity: 1; }
+.beam { position: absolute; pointer-events: none; width: calc(var(--poster) * 1.9); aspect-ratio: 1; left: 50%; top: 50%; translate: -50% -50%; background: radial-gradient(closest-side, rgb(255 226 173 / .5), transparent); opacity: .45; }
 .deck { position: relative; pointer-events: none; width: var(--poster); aspect-ratio: 2/3; isolation: isolate; }
-.tile { position: absolute; inset: 0; background: var(--raised); border: 3px solid var(--text); border-radius: 6px; overflow: hidden; container-type: inline-size; box-shadow: 0 3px 12px rgb(0 0 0 / .5); will-change: transform; }
+.tile { position: absolute; inset: 0; background: var(--raised); border: 3px solid var(--text); border-radius: 6px; overflow: hidden; container-type: inline-size; box-shadow: 0 3px 12px rgb(0 0 0 / .5); will-change: transform, opacity; }
 .tile img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .is-empty > :is(.beam, .deck) { display: none; }
 .empty { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 0 24px; text-align: center; font-size: 19px; }
@@ -74,13 +77,7 @@ h1 { margin: 0; padding: 0 16px; font: 400 clamp(38px, 11.5vw, 72px)/0.95 var(--
 .button-quiet { font-size: 15px; font-weight: 500; }
 .button:disabled, .button[aria-disabled="true"] { background: var(--raised); border-color: var(--line); color: var(--dim); box-shadow: none; cursor: default; }
 
-/* Liste */
-.list { max-width: 640px; margin: 44px auto 0; padding: 0 20px; }
-.list h2 { margin: 0 0 8px; font: 400 30px/1 var(--display); text-transform: uppercase; color: var(--text); }
-.list ol { margin: 0; padding: 0; list-style: none; }
-.list li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
-.list small { flex: none; font-size: 15px; color: var(--dim); font-variant-numeric: tabular-nums; }
-.seen { color: var(--dim); }
+.seen { margin: 20px 0 0; padding: 0 20px; text-align: center; color: var(--dim); }
 .link { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Letterboxd-Import */
@@ -156,10 +153,8 @@ footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
   .button-quiet { padding: 0 12px; }
 }
 @media (min-width: 900px) {
+  :root { --poster: clamp(180px, (100svh - 322px) * 2 / 3, 480px); }
   .chips { flex-wrap: wrap; justify-content: center; max-width: 900px; margin-inline: auto; }
-  .list ol { columns: 2; column-gap: 40px; }
-  .list { max-width: 860px; }
-  .list li { break-inside: avoid; }
   .import, footer { max-width: 860px; }
   .result-actions { grid-template-columns: repeat(3, 210px); }
   .result-scroll { display: grid; align-items: center; padding: 32px; }

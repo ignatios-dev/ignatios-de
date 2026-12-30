@@ -8,13 +8,6 @@ export function el(tag, className, text) {
   return node;
 }
 
-export function shorten(title, max = 26) {
-  if (title.length <= max) return title;
-  const cut = title.slice(0, max - 1);
-  const space = cut.lastIndexOf(" ");
-  return `${(space > max / 2 ? cut.slice(0, space) : cut).trimEnd()}…`;
-}
-
 function luminance(hex) {
   const [r, g, b] = [1, 3, 5].map((i) => {
     const c = parseInt(hex.slice(i, i + 2), 16) / 255;
@@ -66,6 +59,20 @@ export function createTile(film) {
   if (film.poster) tile.append(image(film.posterThumb ?? film.poster, "", () => tile.replaceChildren(textPoster(film))));
   else tile.append(textPoster(film));
   return tile;
+}
+
+/** Tauscht die kleine Vorschau gegen das scharfe Poster, sobald es geladen ist. */
+export async function sharpenTile(tile, film) {
+  const img = tile.querySelector("img");
+  if (!img || !film.poster || img.src === film.poster) return;
+  const large = new Image();
+  large.src = film.poster;
+  try {
+    await large.decode();
+    img.src = film.poster;
+  } catch {
+    // Die Vorschau bleibt stehen
+  }
 }
 
 /** Lädt das große Poster vor. Wartet nie länger als `timeout`. */

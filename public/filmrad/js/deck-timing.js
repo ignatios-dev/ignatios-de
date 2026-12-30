@@ -4,7 +4,7 @@
  * Startzeiten der Karten in Millisekunden. Erst Dauerfeuer, dann werden die
  * Abstände immer länger. Die letzte Karte fällt genau bei `duration`.
  */
-export function dealTimes({ duration, fastest = 82, slowest = 620 }) {
+export function dealTimes({ duration, fastest = 75, slowest = 640 }) {
   const times = [];
   for (let t = 0; t < duration; ) {
     times.push(t);

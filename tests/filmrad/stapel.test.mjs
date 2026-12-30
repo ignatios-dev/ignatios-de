@@ -23,7 +23,7 @@ test("Karten fallen immer langsamer und enden genau zur Dauer", () => {
     assert.equal(times[0], 0);
     assert.ok(Math.abs(times.at(-1) - duration) < 1e-6);
     assert.ok(gaps.every((gap, i) => i === 0 || gap >= gaps[i - 1] - 1e-6));
-    assert.ok(gaps[0] >= 80 && gaps[0] < 110 && gaps.at(-1) > 400, `${gaps[0]} … ${gaps.at(-1)}`);
+    assert.ok(gaps[0] >= 70 && gaps[0] < 110 && gaps.at(-1) > 400, `${gaps[0]} … ${gaps.at(-1)}`);
   }
 });
 

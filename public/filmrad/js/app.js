@@ -2,7 +2,7 @@ import { CATEGORIES, DECK_SIZE, MIN_CARDS } from "./config.js";
 import { CsvError, readWatched } from "./csv-import.js";
 import { loadCategory } from "./data.js";
 import { createDeck } from "./deck.js";
-import { createPosterView, el, preloadPoster, shorten } from "./poster.js";
+import { createPosterView, el, preloadPoster } from "./poster.js";
 import { drawFilms, fillSlots, randomInt, replaceFilm, withoutSeen } from "./selection.js";
 import { clearSeen, markSeen, saveWatched, seenIds, watchedEntries } from "./storage.js";
 import { createMatcher, toEntries } from "./title-match.js";
@@ -19,7 +19,6 @@ const poster = createPosterView({
 });
 const deck = createDeck({
   view: $("view"), deck: $("deck"), prefersReducedMotion,
-  onTop: (slot) => { $("marquee").textContent = state.slots[slot] ? shorten(state.slots[slot].title) : ""; },
   onSwipe: (direction) => draw({ swiped: direction }),
 });
 
@@ -50,14 +49,7 @@ function putOnDeck(films) {
   deck.setFilms(state.slots);
   $("view").classList.toggle("is-empty", !films.length);
   $("empty").hidden = true;
-  $("films").replaceChildren(...films.map((film) => {
-    const item = el("li");
-    item.append(el("span", "", film.title), " ", el("small", "", film.year));
-    return item;
-  }));
-  $("list-title").textContent = films.length === 1 ? "Ein Film im Stapel" : `${films.length} Filme im Stapel`;
   if (!films.length) {
-    $("marquee").textContent = "";
     if (state.all.length) showEmpty("Hier hast du schon alles gesehen.", "Trotzdem zeigen", toggleSeen);
     else showEmpty("In dieser Kategorie gibt es gerade keine Filme.", "Bestbewertet zeigen", () => {
       document.querySelector(`input[value="${CATEGORIES[0].id}"]`).checked = true;
@@ -150,9 +142,11 @@ async function draw({ swiped = 0 } = {}) {
     $("live").textContent = `Es läuft: ${film.title}, ${film.year}.`;
     $("view").classList.add("is-landed");
     navigator.vibrate?.(30);
-    await Promise.all([wait(prefersReducedMotion() ? 250 : 650), Promise.race([loaded, wait(2500)])]);
+    await Promise.all([wait(prefersReducedMotion() ? 250 : 520), Promise.race([loaded, wait(2500)])]);
     openPoster(film, deck.cardAt(slot).getBoundingClientRect());
+    deck.settle();
   } finally {
+    deck.settle();
     $("view").classList.remove("is-landed");
     setBusy(false);
   }
