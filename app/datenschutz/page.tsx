@@ -28,7 +28,7 @@ export default function Datenschutz() {
 
           <h2 className={h2}>1. Kurz gesagt</h2>
           <p className={p}>
-            Diese Website setzt keine Cookies, nutzt keine Analyse-Werkzeuge und zeigt keine Werbung. Einige Seiten
+            Diese Website setzt keine Cookies, bindet keine Analyse-Dienste ein und zeigt keine Werbung. Einige Seiten
             laden Bilder oder Schriften von anderen Anbietern, die dabei deine IP-Adresse erhalten. Welche das sind,
             steht in Abschnitt 4.
           </p>
@@ -51,6 +51,11 @@ export default function Datenschutz() {
             ist nötig, um die Seite auszuliefern und vor Angriffen zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Die
             Protokolle werden automatisch gelöscht, in der Regel innerhalb weniger Wochen. Länger bleiben sie nur
             gespeichert, soweit und solange das nötig ist, um einen Angriff oder eine Störung aufzuklären.
+          </p>
+          <p className={p}>
+            Aus den Protokollen kann der Server einfache Statistiken erstellen, zum Beispiel wie oft eine Seite
+            aufgerufen wurde. Das geschieht auf dem Server selbst, ohne Cookies und ohne Dienste von Dritten. Grundlage
+            ist mein Interesse, die Nutzung der Website zu verstehen (Art. 6 Abs. 1 lit. f DSGVO).
           </p>
 
           <h2 className={h2}>4. Inhalte von anderen Anbietern</h2>
