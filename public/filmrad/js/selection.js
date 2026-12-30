@@ -19,8 +19,9 @@ export function shuffle(items, random = randomInt) {
   return result;
 }
 
-export function withoutSeen(films, seenIds) {
-  return films.filter((film) => !seenIds.has(film.tmdbId));
+/** Blendet gemerkte (`seenIds`) und importierte (`isWatched`) Filme aus. */
+export function withoutSeen(films, seenIds, isWatched = () => false) {
+  return films.filter((film) => !seenIds.has(film.tmdbId) && !isWatched(film));
 }
 
 /** Zieht bis zu `count` Filme und bevorzugt solche, die gerade nicht zu sehen sind. */

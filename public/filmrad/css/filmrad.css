@@ -53,8 +53,8 @@ h1 { margin: 0; padding: 0 16px; font: 400 clamp(38px, 11.5vw, 72px)/0.95 var(--
 .marquee { position: relative; z-index: 1; text-shadow: 0 2px 8px var(--ground); display: flex; align-items: center; justify-content: center; height: 40px; margin: 2px 0 0; padding: 0 12px; font: 400 clamp(25px, 7.4vw, 38px)/1 var(--display); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; color: var(--text); }
 .view { position: relative; display: grid; place-items: center; height: calc(var(--poster) * 1.5 + 44px); overflow-x: clip; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
 .view:active { cursor: grabbing; }
-.beam { position: absolute; width: calc(var(--poster) * 2.6); aspect-ratio: 1; left: 50%; top: 50%; translate: -50% -50%; background: radial-gradient(closest-side, rgb(255 226 173 / .5), transparent); opacity: .45; }
-.deck { position: relative; width: var(--poster); aspect-ratio: 2/3; isolation: isolate; }
+.beam { position: absolute; pointer-events: none; width: calc(var(--poster) * 2.6); aspect-ratio: 1; left: 50%; top: 50%; translate: -50% -50%; background: radial-gradient(closest-side, rgb(255 226 173 / .5), transparent); opacity: .45; }
+.deck { position: relative; pointer-events: none; width: var(--poster); aspect-ratio: 2/3; isolation: isolate; }
 .tile { position: absolute; inset: 0; background: var(--raised); border: 3px solid var(--text); border-radius: 6px; overflow: hidden; container-type: inline-size; box-shadow: 0 3px 12px rgb(0 0 0 / .5); will-change: transform; }
 .tile img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .is-empty > :is(.beam, .deck) { display: none; }
@@ -82,6 +82,24 @@ h1 { margin: 0; padding: 0 16px; font: 400 clamp(38px, 11.5vw, 72px)/0.95 var(--
 .list small { flex: none; font-size: 15px; color: var(--dim); font-variant-numeric: tabular-nums; }
 .seen { color: var(--dim); }
 .link { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Letterboxd-Import */
+.import { max-width: 640px; margin: 28px auto 0; padding: 0 20px; }
+.import summary { display: flex; align-items: center; gap: 10px; min-height: 48px; font-weight: 700; cursor: pointer; list-style: none; }
+.import summary::-webkit-details-marker { display: none; }
+.import summary::before { content: ""; width: 9px; height: 9px; border: solid var(--dim); border-width: 0 3px 3px 0; rotate: -45deg; transition: rotate .15s; }
+.import[open] summary::before { rotate: 45deg; }
+.import p { margin: 8px 0; }
+.import ol { margin: 12px 0 18px; padding-left: 24px; }
+.import li { padding: 3px 0; }
+.file { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
+.file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; }
+.file:focus-within:has(:focus-visible) { outline: 3px solid var(--text); outline-offset: 7px; }
+.import .csv-note { margin-top: 16px; font-weight: 500; }
+.csv-note:empty { display: none; }
+.csv-note.is-error { color: #ffb4a6; }
+.import-hint { font-size: 15px; color: var(--dim); }
+.stored { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 16px; border-top: 1px solid var(--line); }
 
 footer { max-width: 640px; margin: 40px auto 0; padding: 0 20px calc(28px + env(safe-area-inset-bottom)); font-size: 14px; color: var(--dim); }
 .credits { display: flex; align-items: center; gap: 18px; }
@@ -143,7 +161,7 @@ footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
   .list ol { columns: 2; column-gap: 40px; }
   .list { max-width: 860px; }
   .list li { break-inside: avoid; }
-  footer { max-width: 860px; }
+  .import, footer { max-width: 860px; }
   .result-actions { grid-template-columns: repeat(3, 210px); }
   .result-scroll { display: grid; align-items: center; padding: 32px; }
   #result-body { display: grid; grid-template-columns: auto minmax(0, 560px); justify-content: center; align-items: center; gap: 56px; }

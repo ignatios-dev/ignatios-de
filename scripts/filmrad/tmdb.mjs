@@ -56,9 +56,11 @@ export function germanRating(movie) {
 export function toFilm(movie) {
   const en = translation(movie, "en");
   const titleEn = en.title || (movie.original_language === "en" ? movie.original_title : null);
+  // Ohne deutschen Titel liefert TMDB den Originaltitel, auch in fremder Schrift
+  const readable = /\p{Script=Latin}|\d/u.test(movie.title ?? "");
   return {
     tmdbId: movie.id,
-    title: movie.title || titleEn || movie.original_title,
+    title: (readable && movie.title) || titleEn || movie.title || movie.original_title,
     titleEn: titleEn || null,
     originalTitle: movie.original_title,
     year: Number(movie.release_date?.slice(0, 4)) || null,
