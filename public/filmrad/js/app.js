@@ -1,9 +1,9 @@
-import { CATEGORIES, MIN_SLOTS, WHEEL_SIZE } from "./config.js";
+import { CATEGORIES, DECK_SIZE, MIN_CARDS } from "./config.js";
 import { loadCategory } from "./data.js";
+import { createDeck } from "./deck.js";
 import { createPosterView, el, preloadPoster, shorten } from "./poster.js";
 import { drawFilms, fillSlots, randomInt, replaceFilm, withoutSeen } from "./selection.js";
 import { clearSeen, markSeen, seenIds } from "./storage.js";
-import { createWheel } from "./wheel.js";
 
 const $ = (id) => document.getElementById(id);
 const motionQuery = matchMedia("(prefers-reduced-motion: reduce)");
@@ -15,10 +15,10 @@ const state = { category: CATEGORIES[0].id, all: [], films: [], slots: [], shown
 const poster = createPosterView({
   dialog: $("result"), light: $("result-light"), scroll: $("result-scroll"), body: $("result-body"),
 });
-const wheel = createWheel({
-  view: $("view"), disc: $("disc"), pointer: $("pointer"), prefersReducedMotion,
-  onPass: (slot) => { $("marquee").textContent = state.slots[slot] ? shorten(state.slots[slot].title) : ""; },
-  onSwipe: (direction) => spin({ direction, swiped: true }),
+const deck = createDeck({
+  view: $("view"), deck: $("deck"), prefersReducedMotion,
+  onTop: (slot) => { $("marquee").textContent = state.slots[slot] ? shorten(state.slots[slot].title) : ""; },
+  onSwipe: (direction) => draw({ swiped: direction }),
 });
 
 const pool = () => withoutSeen(state.all, seenIds());
@@ -27,8 +27,8 @@ function setBusy(busy) {
   state.busy = busy;
   $("chips").disabled = busy;
   $("shuffle").disabled = busy || !state.films.length;
-  // Nicht "disabled", sonst verliert die Tastatur beim Drehen den Fokus
-  $("spin").setAttribute("aria-disabled", String(busy || !state.films.length));
+  // Nicht "disabled", sonst verliert die Tastatur beim Mischen den Fokus
+  $("draw").setAttribute("aria-disabled", String(busy || !state.films.length));
   $("seen-clear").disabled = busy;
 }
 
@@ -39,10 +39,10 @@ function showEmpty(text, label, action) {
   $("empty-action").onclick = action;
 }
 
-function putOnWheel(films) {
+function putOnDeck(films) {
   state.films = films;
-  state.slots = fillSlots(films, MIN_SLOTS);
-  wheel.setFilms(state.slots);
+  state.slots = fillSlots(films, MIN_CARDS);
+  deck.setFilms(state.slots);
   $("view").classList.toggle("is-empty", !films.length);
   $("empty").hidden = true;
   $("films").replaceChildren(...films.map((film) => {
@@ -50,7 +50,7 @@ function putOnWheel(films) {
     item.append(el("span", "", film.title), " ", el("small", "", film.year));
     return item;
   }));
-  $("list-title").textContent = films.length === 1 ? "Ein Film auf dem Rad" : `${films.length} Filme auf dem Rad`;
+  $("list-title").textContent = films.length === 1 ? "Ein Film im Stapel" : `${films.length} Filme im Stapel`;
   if (!films.length) {
     $("marquee").textContent = "";
     if (state.all.length) showEmpty("Hier hast du schon alles gesehen.", "Gemerkte löschen", forgetSeen);
@@ -72,8 +72,8 @@ function updateSeen() {
 function forgetSeen() {
   if (state.busy) return;
   clearSeen();
-  putOnWheel(drawFilms(pool(), WHEEL_SIZE));
-  $("spin").focus({ preventScroll: true });
+  putOnDeck(drawFilms(pool(), DECK_SIZE));
+  $("draw").focus({ preventScroll: true });
 }
 
 async function selectCategory(id) {
@@ -83,41 +83,33 @@ async function selectCategory(id) {
     const films = await loadCategory(id);
     if (request !== state.request) return; // inzwischen wurde etwas anderes gewählt
     state.all = films;
-    putOnWheel(drawFilms(pool(), WHEEL_SIZE));
+    putOnDeck(drawFilms(pool(), DECK_SIZE));
   } catch (error) {
     if (request !== state.request) return;
     console.error(error);
     state.all = [];
-    putOnWheel([]);
+    putOnDeck([]);
     showEmpty("Die Filme konnten nicht geladen werden.", "Nochmal versuchen", () => selectCategory(id));
   }
 }
 
-async function spin({ direction = -1, swiped = false } = {}) {
+async function draw({ swiped = 0 } = {}) {
   if (state.busy || !state.films.length) return;
   setBusy(true);
   try {
-    $("live").textContent = "Das Rad dreht sich.";
-    // Jeder Film liegt gleich oft auf dem Rad, also ist jeder Platz fair.
+    $("live").textContent = "Der Stapel wird gemischt.";
+    // Jeder Film liegt gleich oft im Stapel, also ist jede Karte fair.
     const slot = randomInt(state.slots.length);
     const film = state.slots[slot];
     const loaded = preloadPoster(film);
-    await wheel.spinTo(slot, {
-      direction, swiped,
-      turns: 4 + randomInt(2),
-      duration: 4800 + randomInt(900),
-      edge: (randomInt(77) - 38) / 100,
-    });
+    await deck.play(slot, { swiped, duration: 3900 + randomInt(700) });
     $("live").textContent = `Es läuft: ${film.title}, ${film.year}.`;
-    const tile = wheel.tileAt(slot);
-    tile.classList.add("is-winner");
     $("view").classList.add("is-landed");
     navigator.vibrate?.(30);
-    await Promise.all([wait(prefersReducedMotion() ? 250 : 750), Promise.race([loaded, wait(2500)])]);
-    openPoster(film, tile.getBoundingClientRect());
+    await Promise.all([wait(prefersReducedMotion() ? 250 : 650), Promise.race([loaded, wait(2500)])]);
+    openPoster(film, deck.cardAt(slot).getBoundingClientRect());
   } finally {
     $("view").classList.remove("is-landed");
-    document.querySelector(".is-winner")?.classList.remove("is-winner");
     setBusy(false);
   }
 }
@@ -175,31 +167,31 @@ async function start() {
   if (film) openPoster(film);
 }
 
-$("spin").addEventListener("click", () => spin());
+$("draw").addEventListener("click", () => draw());
 $("shuffle").addEventListener("click", () => {
   if (state.busy) return;
-  putOnWheel(drawFilms(pool(), WHEEL_SIZE, state.films));
+  putOnDeck(drawFilms(pool(), DECK_SIZE, state.films));
   if (!prefersReducedMotion()) {
-    $("disc").animate({ transform: ["rotate(50deg)", "rotate(0deg)"], opacity: [0, 1] }, { duration: 520, easing: "cubic-bezier(.2,.8,.2,1)" });
+    $("deck").animate({ transform: ["translateX(-60%) rotate(-14deg)", "none"], opacity: [0, 1] }, { duration: 420, easing: "cubic-bezier(.2,.8,.2,1)" });
   }
-  $("live").textContent = "Neue Filme liegen auf dem Rad.";
+  $("live").textContent = "Neue Filme liegen im Stapel.";
 });
 $("seen-clear").addEventListener("click", forgetSeen);
 $("result-close").addEventListener("click", poster.close);
-$("result").addEventListener("close", () => $("spin").focus({ preventScroll: true }));
+$("result").addEventListener("close", () => $("draw").focus({ preventScroll: true }));
 $("share").addEventListener("click", share);
 $("again").addEventListener("click", () => {
   poster.close();
-  spin();
+  draw();
 });
 $("mark-seen").addEventListener("click", async () => {
   if (state.busy) return;
   const { tmdbId } = state.shown;
   poster.close();
   markSeen(tmdbId);
-  putOnWheel(replaceFilm(state.films, tmdbId, pool()));
+  putOnDeck(replaceFilm(state.films, tmdbId, pool()));
   await wait(350);
-  spin();
+  draw();
 });
 
 start();

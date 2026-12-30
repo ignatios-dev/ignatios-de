@@ -35,7 +35,7 @@ export default function Filme() {
           href="/filmrad/"
           className="inline-block bg-accent text-white nb-border nb-shadow-sm nb-press rounded-xl px-5 py-3 mb-12 md:mb-[60px] font-semibold hover:text-white"
         >
-          Keine Idee für heute Abend? Dreh am Filmrad →
+          Keine Idee für heute Abend? Zieh einen Film →
         </a>
         </div>
 

@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "sync:films": "node scripts/sync-films.mjs"
+    "sync:films": "node scripts/sync-films.mjs",
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "filmrad:daten": "node scripts/filmrad/build.mjs",
+    "filmrad:beispiel": "node scripts/filmrad/build.mjs --beispiel"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
@@ -24,6 +27,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
+    "sharp": "^0.34.5",
     "tailwindcss": "^4",
     "typescript": "^5"
   },

@@ -1,26 +1,30 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildSpinPath, samplePath, slotAtPointer, targetRotation } from "../../public/filmrad/js/wheel-math.js";
+import { dealOrder, dealTimes } from "../../public/filmrad/js/deck-timing.js";
 import { drawFilms, fillSlots, randomInt, replaceFilm } from "../../public/filmrad/js/selection.js";
 
 const films = (n) => Array.from({ length: n }, (_, i) => ({ tmdbId: i + 1 }));
 
-test("Zeiger und ausgeloster Platz stimmen immer überein", () => {
-  for (let count = 1; count <= 10; count++)
-    for (let slot = 0; slot < count; slot++)
-      for (const from of [0, 17.3, -412.9, 3600.01])
-        for (const direction of [1, -1])
-          for (const edge of [-0.38, 0, 0.38]) {
-            const to = targetRotation({ from, slot, count, turns: 4, direction });
-            const offset = (edge * 360) / count;
-            assert.equal(slotAtPointer(to, count), slot);
-            assert.equal(slotAtPointer(to + offset, count), slot, "auch vor dem Einrasten");
-            assert.ok(Math.abs(to - from) >= 4 * 360 && Math.abs(to - from) < 5 * 360 + 1e-6);
-            const path = buildSpinPath({ from, to, windup: 12 * direction, offset });
-            assert.equal(samplePath(path, 0), from);
-            assert.ok(Math.abs(samplePath(path, 1) - to) < 1e-9);
-            assert.ok(path.every(Number.isFinite));
-          }
+test("Letzte Karte ist immer der ausgeloste Film", () => {
+  for (let count = 1; count <= 12; count++)
+    for (let winner = 0; winner < count; winner++) {
+      const order = dealOrder({ winner, count, deals: 27 });
+      assert.equal(order.length, 27);
+      assert.equal(order.at(-1), winner);
+      assert.ok(order.every((slot) => slot >= 0 && slot < count));
+      if (count > 1) assert.ok(order.every((slot, i) => slot !== order[i - 1]), "nie zweimal dieselbe Karte");
+    }
+});
+
+test("Karten fallen immer langsamer und enden genau zur Dauer", () => {
+  for (const duration of [3900, 4250, 4600]) {
+    const times = dealTimes({ duration });
+    const gaps = times.slice(1).map((t, i) => t - times[i]);
+    assert.equal(times[0], 0);
+    assert.ok(Math.abs(times.at(-1) - duration) < 1e-6);
+    assert.ok(gaps.every((gap, i) => i === 0 || gap >= gaps[i - 1] - 1e-6));
+    assert.ok(gaps[0] >= 80 && gaps[0] < 110 && gaps.at(-1) > 400, `${gaps[0]} … ${gaps.at(-1)}`);
+  }
 });
 
 test("randomInt verwirft den verzerrten Rest und ist gleichverteilt", () => {
@@ -41,7 +45,7 @@ test("drawFilms zieht ohne Dubletten und tauscht zuerst Gezeigtes aus", () => {
   assert.deepEqual(drawFilms([], 10), []);
 });
 
-test("replaceFilm besetzt nach oder verkleinert das Rad", () => {
+test("replaceFilm besetzt nach oder verkleinert den Stapel", () => {
   const pool = films(4);
   assert.deepEqual(replaceFilm(pool.slice(0, 3), 2, pool).map((f) => f.tmdbId), [1, 4, 3]);
   assert.deepEqual(replaceFilm(pool, 2, pool).map((f) => f.tmdbId), [1, 3, 4]);

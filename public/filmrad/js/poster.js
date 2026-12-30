@@ -1,4 +1,4 @@
-// Plakat-Ansicht: baut Rad-Kacheln, Ersatzplakate und das große Ergebnis.
+// Plakat-Ansicht: baut Stapelkarten, Ersatzplakate und das große Ergebnis.
 // Alle Filmtexte laufen über textContent.
 
 export function el(tag, className, text) {
@@ -23,19 +23,16 @@ function luminance(hex) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-const INKS = ["#fff4dc", "#160b0d"];
-const safeColor = (color) => (/^#[0-9a-f]{6}$/i.test(color ?? "") ? color : "#5a2a2c");
-
-/** Setzt Filmfarbe und die Schriftfarbe mit dem höheren Kontrast. */
-function applyColor(node, film) {
-  const color = safeColor(film.color);
-  const base = luminance(color);
-  const contrast = (ink) => {
-    const other = luminance(ink);
-    return (Math.max(base, other) + 0.05) / (Math.min(base, other) + 0.05);
-  };
-  node.style.setProperty("--film", color);
-  node.style.setProperty("--ink", contrast(INKS[0]) >= contrast(INKS[1]) ? INKS[0] : INKS[1]);
+/**
+ * Dunkelt die Posterfarbe ab, bis helle Schrift gut lesbar ist (Kontrast 8:1).
+ * Der Farbton bleibt, es wirkt wie das Poster bei gedimmtem Saallicht.
+ */
+export function dimmed(color) {
+  if (!/^#[0-9a-f]{6}$/i.test(color ?? "")) return "#2a2f3a";
+  let channels = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16));
+  const hex = () => `#${channels.map((c) => Math.round(c).toString(16).padStart(2, "0")).join("")}`;
+  while (luminance(hex()) > 0.075) channels = channels.map((c) => c * 0.94);
+  return hex();
 }
 
 /** Schriftgröße in Prozent der Plakatbreite, damit Titel jeder Länge hineinpassen. */
@@ -47,7 +44,7 @@ function titleSize(title) {
 
 function textPoster(film) {
   const node = el("div", "text-poster");
-  applyColor(node, film);
+  node.style.setProperty("--film", dimmed(film.color));
   const title = el("span", "text-poster-title", film.title);
   title.style.setProperty("--size", titleSize(film.title).toFixed(2));
   node.append(title, el("span", "text-poster-meta", [film.directors?.[0], film.year].filter(Boolean).join(" · ")));
@@ -93,7 +90,7 @@ function creditLine(film) {
 
 export function createPosterView({ dialog, light, scroll, body }) {
   function render(film) {
-    applyColor(dialog, film);
+    dialog.style.setProperty("--film", dimmed(film.color));
     const figure = el("figure", "poster");
     if (film.poster) {
       figure.append(image(film.poster, `Filmplakat: ${film.title}`, () => figure.replaceChildren(textPoster(film))));
@@ -127,7 +124,7 @@ export function createPosterView({ dialog, light, scroll, body }) {
     return { figure, title };
   }
 
-  /** Zeigt den Film. Mit `origin` wächst das Plakat aus der Kachel auf dem Rad. */
+  /** Zeigt den Film. Mit `origin` wächst das Plakat aus der Karte im Stapel. */
   function open(film, { origin = null, reducedMotion = false } = {}) {
     const { figure, title } = render(film);
     dialog.classList.toggle("is-revealing", !reducedMotion);

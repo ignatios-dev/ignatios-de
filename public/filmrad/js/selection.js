@@ -31,7 +31,7 @@ export function drawFilms(pool, count, current = [], random = randomInt) {
   return shuffle([...fresh, ...rest].slice(0, count), random);
 }
 
-/** Nimmt einen Film vom Rad und besetzt seinen Platz aus dem Pool neu, falls möglich. */
+/** Nimmt einen Film aus dem Stapel und besetzt seinen Platz aus dem Pool neu, falls möglich. */
 export function replaceFilm(current, removedId, pool, random = randomInt) {
   const shown = new Set(current.map((film) => film.tmdbId));
   const candidates = pool.filter((film) => !shown.has(film.tmdbId));
