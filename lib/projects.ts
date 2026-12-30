@@ -10,6 +10,8 @@ export interface Project {
   tags?: string[];
   cta: string;
   large?: boolean;
+  /** Hervorgehoben: große Karte mit hohem Bild */
+  featured?: boolean;
   imagePosition?: "top" | "center";
   /** Nur auf der Software-Seite zeigen, nicht auf der Startseite */
   softwareOnly?: boolean;
@@ -19,18 +21,34 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "tartaros-arena",
+    href: "https://tartaros-arena-production.up.railway.app/",
+    external: true,
+    image: "/images/tartaros-arena.webp",
+    imageAlt: "Tartaros Arena – zwei knochige Hände wirken einen Zauber, hinter der Arena erhebt sich der gehörnte Dämon",
+    category: "Browserspiel — Frühe Testversion",
+    title: "Tartaros Arena",
+    description:
+      "Magierduelle über Lava: Jeder Treffer lässt dich weiter fliegen, und wer von der Insel fällt, verbrennt. Gegen die KI oder mit bis zu acht Magiern – direkt im Browser, mit Maus und Tastatur, ohne Anmeldung.",
+    tags: ["JavaScript", "three.js", "Node.js", "Mehrspieler"],
+    cta: "Zur Arena →",
+    large: true,
+    featured: true,
+    active: true,
+    imagePosition: "center",
+  },
+  {
     slug: "poikilia",
-    href: "/poikilia/#beta",
+    href: "/poikilia/",
     image: "/images/poikilia-feature.png",
     imageAlt: "Poikilia – Vielfalt-Tagebuch für Android",
-    category: "Android-App — Beta-Tester gesucht",
+    category: "Android-App",
     title: "Poikilia",
     description:
-      "Iss vielfältiger – ohne Kalorienzählen. Ernährungstagebuch mit Vielfalt-Score, Rezepten und Kochmodus. Ich suche Beta-Tester für zwei Wochen im Play Store.",
+      "Iss vielfältiger – ohne Kalorienzählen. Ernährungstagebuch mit Vielfalt-Score, Rezepten und Kochmodus.",
     tags: ["Kotlin", "Compose Multiplatform", "Offline", "Android"],
-    cta: "Beta-Tester werden →",
-    large: true,
-    active: true,
+    cta: "Ansehen →",
+    softwareOnly: true,
     imagePosition: "center",
   },
   {

@@ -4,7 +4,7 @@ import type { Project } from "@/lib/projects";
 export function ProjectCard({ project }: { project: Project }) {
   const content = (
     <>
-      <div className={`w-full ${project.large ? "h-[200px]" : "h-[160px]"} overflow-hidden nb-border rounded-xl`}>
+      <div className={`w-full ${project.featured ? "h-[220px] md:h-[420px]" : project.large ? "h-[200px]" : "h-[160px]"} overflow-hidden nb-border rounded-xl`}>
         <img
           src={project.image}
           alt={project.imageAlt}
