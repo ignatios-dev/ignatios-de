@@ -14,6 +14,7 @@ export function Footer() {
         <a href="/apartments/index.html" className="nb-underline text-secondary no-underline hover:text-foreground">Griechenland</a>
         <Link href="/ueber-mich/" className="nb-underline text-secondary no-underline hover:text-foreground">Über mich</Link>
         <Link href="/impressum/" className="nb-underline text-secondary no-underline hover:text-foreground">Impressum</Link>
+        <Link href="/datenschutz/" className="nb-underline text-secondary no-underline hover:text-foreground">Datenschutz</Link>
       </div>
     </footer>
   );
