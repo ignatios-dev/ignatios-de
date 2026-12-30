@@ -16,11 +16,6 @@ const h2 = "text-[22px] md:text-[26px] font-bold mt-10 mb-3";
 const p = "text-[16px] leading-[1.7] text-body-text m-0 mb-3";
 const li = "text-[16px] leading-[1.7] text-body-text mb-2 list-disc";
 
-/** Fehlende Angabe. Vor dem Livegang ersetzen, danach diese Komponente löschen. */
-function Offen({ children }: { children: React.ReactNode }) {
-  return <mark className="bg-[oklch(0.9_0.16_95)] px-1.5 font-semibold">[{children}]</mark>;
-}
-
 export default function Datenschutz() {
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -54,7 +49,8 @@ export default function Datenschutz() {
             Die Website liegt bei der Alphadat EDV-Service GmbH, Frankenweg 58, 77767 Appenweier. Beim Aufruf verarbeitet
             der Server technisch notwendige Zugriffsdaten: IP-Adresse, Zeitpunkt, aufgerufene Adresse und Angaben zum Browser. Das
             ist nötig, um die Seite auszuliefern und vor Angriffen zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Die
-            Protokolle werden nach <Offen>Dauer der Speicherung</Offen> gelöscht.
+            Protokolle werden automatisch gelöscht, in der Regel innerhalb weniger Wochen. Länger bleiben sie nur
+            gespeichert, soweit und solange das nötig ist, um einen Angriff oder eine Störung aufzuklären.
           </p>
 
           <h2 className={h2}>4. Inhalte von anderen Anbietern</h2>
