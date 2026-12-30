@@ -138,6 +138,12 @@ lib/posts.ts            ← Post logic
 
 ---
 
+## Filmrad
+
+`/filmrad/` is a separate static page with its own data workflow. Setup and details (German): [docs/filmrad/README.md](docs/filmrad/README.md)
+
+---
+
 ## Options
 
 ### Manual Deployment (without GitHub Actions)

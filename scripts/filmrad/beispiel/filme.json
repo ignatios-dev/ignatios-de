@@ -1,0 +1,419 @@
+{
+ "sample": true,
+ "films": [
+  {
+   "tmdbId": -1,
+   "sample": true,
+   "title": "Nachtzug nach Nirgendwo",
+   "titleEn": "Night Train to Nowhere",
+   "originalTitle": "Nachtzug nach Nirgendwo",
+   "year": 1987,
+   "runtime": 97,
+   "genres": [
+    "Thriller",
+    "Action"
+   ],
+   "directors": [
+    "Heidrun Kaltwasser"
+   ],
+   "cast": [
+    "Bruno Achterfeld",
+    "Mireille Dautry",
+    "Otto Specht"
+   ],
+   "overview": "Im letzten Zug des Abends fehlt auf jeder Fahrkarte das Ziel. Schaffnerin Vera hat bis zum Morgengrauen Zeit, herauszufinden, wer die Weichen stellt.",
+   "tagline": "Endstation ist auch keine Lösung.",
+   "voteAverage": 7.6,
+   "fsk": "16",
+   "poster": "posters/nachtzug.webp",
+   "posterThumb": "posters/nachtzug-klein.webp",
+   "color": "#12384a",
+   "categories": [
+    "bestbewertet",
+    "geheimtipps",
+    "thriller",
+    "action",
+    "80er",
+    "unter-100"
+   ]
+  },
+  {
+   "tmdbId": -2,
+   "sample": true,
+   "title": "Krakenwetter",
+   "titleEn": "Kraken Weather",
+   "originalTitle": "Blekksprutvær",
+   "year": 2014,
+   "runtime": 91,
+   "genres": [
+    "Horror",
+    "Thriller"
+   ],
+   "directors": [
+    "Signe Tangvald"
+   ],
+   "cast": [
+    "Aksel Brekkhus",
+    "Runa Vik",
+    "Tore Holmsund"
+   ],
+   "overview": "Auf einer Leuchtturminsel steigt seit Tagen das Wasser, obwohl es nicht regnet. Dann klopft etwas von unten an die Kellertür.",
+   "tagline": "Es zieht sich zu.",
+   "voteAverage": 7.1,
+   "fsk": "16",
+   "poster": "posters/krakenwetter.webp",
+   "posterThumb": "posters/krakenwetter-klein.webp",
+   "color": "#c93d25",
+   "categories": [
+    "bestbewertet",
+    "geheimtipps",
+    "horror",
+    "thriller",
+    "unter-100"
+   ]
+  },
+  {
+   "tmdbId": -3,
+   "sample": true,
+   "title": "Die Mondbuchhalterin",
+   "titleEn": "The Lunar Accountant",
+   "originalTitle": "La Comptable de la Lune",
+   "year": 1994,
+   "runtime": 94,
+   "genres": [
+    "Science Fiction",
+    "Komödie"
+   ],
+   "directors": [
+    "Odile Ferrant"
+   ],
+   "cast": [
+    "Clémence Aubry",
+    "Hugo Malandrin",
+    "Yaya Kessou"
+   ],
+   "overview": "Buchhalterin Odette soll die Mondbasis abwickeln. Leider stimmt die Bilanz nicht: In den Büchern steht ein Bewohner zu viel.",
+   "tagline": "Schwerelos, aber nicht steuerfrei.",
+   "voteAverage": 7.9,
+   "fsk": "6",
+   "poster": "posters/mondbuchhalterin.webp",
+   "posterThumb": "posters/mondbuchhalterin-klein.webp",
+   "color": "#eab92d",
+   "categories": [
+    "bestbewertet",
+    "geheimtipps",
+    "scifi",
+    "komoedie",
+    "90er",
+    "unter-100"
+   ]
+  },
+  {
+   "tmdbId": -4,
+   "sample": true,
+   "title": "Acht Minuten Sonne",
+   "titleEn": "Eight Minutes of Sun",
+   "originalTitle": "Eight Minutes of Sun",
+   "year": 2021,
+   "runtime": 128,
+   "genres": [
+    "Science Fiction",
+    "Drama"
+   ],
+   "directors": [
+    "Imogen Tarrow"
+   ],
+   "cast": [
+    "Dev Okonjo",
+    "Lila Marchetti",
+    "Samuel Quill"
+   ],
+   "overview": "Die Sonne ist erloschen, das letzte Licht noch acht Minuten unterwegs. Vier Menschen entscheiden, mit wem sie es verbringen.",
+   "tagline": "Das Licht ist schon unterwegs.",
+   "voteAverage": 8.3,
+   "fsk": "12",
+   "poster": "posters/acht-minuten.webp",
+   "posterThumb": "posters/acht-minuten-klein.webp",
+   "color": "#6b1f2a",
+   "categories": [
+    "bestbewertet",
+    "geheimtipps",
+    "scifi",
+    "drama",
+    "thriller"
+   ]
+  },
+  {
+   "tmdbId": -5,
+   "sample": true,
+   "title": "Tante Erna schlägt zurück",
+   "titleEn": "Aunt Erna Strikes Back",
+   "originalTitle": "Tante Erna schlägt zurück",
+   "year": 1985,
+   "runtime": 89,
+   "genres": [
+    "Action",
+    "Komödie"
+   ],
+   "directors": [
+    "Kalle Brömmelkamp"
+   ],
+   "cast": [
+    "Gerlinde Possehl",
+    "Fiete Harms",
+    "Ingo Schratt"
+   ],
+   "overview": "Als eine Immobilienbande ihren Kegelclub abreißen will, holt Erna die Handtasche aus dem Schrank. Es ist die schwere.",
+   "tagline": "Sie hat Kuchen dabei. Und Wut.",
+   "voteAverage": 6.8,
+   "fsk": "12",
+   "poster": "posters/tante-erna.webp",
+   "posterThumb": "posters/tante-erna-klein.webp",
+   "color": "#e0567f",
+   "categories": [
+    "bestbewertet",
+    "geheimtipps",
+    "action",
+    "komoedie",
+    "80er",
+    "unter-100"
+   ]
+  },
+  {
+   "tmdbId": -6,
+   "sample": true,
+   "title": "Der Fuchs im Fahrstuhl",
+   "titleEn": "The Fox in the Lift",
+   "originalTitle": "Lišák ve výtahu",
+   "year": 2017,
+   "runtime": 78,
+   "genres": [
+    "Animation",
+    "Komödie"
+   ],
+   "directors": [
+    "Zdeňka Horáčková"
+   ],
+   "cast": [
+    "Matěj Dušek",
+    "Alžběta Říhová",
+    "Ondřej Šťastný"
+   ],
+   "overview": "Ein Fuchs zieht in den Fahrstuhl eines Plattenbaus und fährt jeden dorthin, wo er wirklich hinmuss.",
+   "tagline": "Nächster Halt: ganz woanders.",
+   "voteAverage": 7.7,
+   "fsk": "0",
+   "poster": "posters/fuchs.webp",
+   "posterThumb": "posters/fuchs-klein.webp",
+   "color": "#2c7556",
+   "categories": [
+    "bestbewertet",
+    "geheimtipps",
+    "animation",
+    "komoedie",
+    "unter-100"
+   ]
+  },
+  {
+   "tmdbId": -7,
+   "sample": true,
+   "title": "Kellerkinder des Kosmos",
+   "titleEn": "Basement Kids of the Cosmos",
+   "originalTitle": "Basement Kids of the Cosmos",
+   "year": 1983,
+   "runtime": 102,
+   "genres": [
+    "Science Fiction",
+    "Horror"
+   ],
+   "directors": [
+    "Randall Pike"
+   ],
+   "cast": [
+    "Corey Vance",
+    "Tammy Lindqvist",
+    "Joel Abernathy"
+   ],
+   "overview": "Drei Geschwister finden hinter dem Heizungskeller eine Treppe, die zu weit nach unten führt. Unten sind Sterne.",
+   "tagline": "Mach bloß nicht das Licht an.",
+   "voteAverage": 7.4,
+   "fsk": "12",
+   "poster": "posters/kellerkinder.webp",
+   "posterThumb": "posters/kellerkinder-klein.webp",
+   "color": "#3b2470",
+   "categories": [
+    "bestbewertet",
+    "geheimtipps",
+    "scifi",
+    "horror",
+    "80er"
+   ]
+  },
+  {
+   "tmdbId": -8,
+   "sample": true,
+   "title": "Salz auf der Zunge",
+   "titleEn": "Salt on the Tongue",
+   "originalTitle": "Αλάτι στη γλώσσα",
+   "year": 1998,
+   "runtime": 117,
+   "genres": [
+    "Drama"
+   ],
+   "directors": [
+    "Eleni Vafeiadou"
+   ],
+   "cast": [
+    "Stavros Melidis",
+    "Katerina Roussou",
+    "Nikos Andreadis"
+   ],
+   "overview": "Ein Fischer kehrt nach dreißig Jahren auf seine Insel zurück und findet sein Boot frisch gestrichen vor. Niemand will es gewesen sein.",
+   "tagline": "Manche Sommer trocknen nie.",
+   "voteAverage": 8,
+   "fsk": "6",
+   "poster": "posters/salz.webp",
+   "posterThumb": "posters/salz-klein.webp",
+   "color": "#8fb9bf",
+   "categories": [
+    "bestbewertet",
+    "geheimtipps",
+    "drama",
+    "90er"
+   ]
+  },
+  {
+   "tmdbId": -9,
+   "sample": true,
+   "title": "Der Mann, der rückwärts parkte",
+   "titleEn": "The Man Who Parked Backwards",
+   "originalTitle": "Mannen som parkerade baklänges",
+   "year": 1992,
+   "runtime": 88,
+   "genres": [
+    "Komödie"
+   ],
+   "directors": [
+    "Göran Lindblad"
+   ],
+   "cast": [
+    "Sven-Åke Torsson",
+    "Birgitta Holm",
+    "Lasse Ek"
+   ],
+   "overview": "Herr Persson bekommt den besten Parkplatz der Stadt und beschließt, ihn nie wieder zu verlassen. Die Stadt richtet sich danach.",
+   "tagline": "Manchmal muss man einschlagen.",
+   "voteAverage": 7.2,
+   "fsk": "0",
+   "poster": "posters/rueckwaerts.webp",
+   "posterThumb": "posters/rueckwaerts-klein.webp",
+   "color": "#e4d8bd",
+   "categories": [
+    "bestbewertet",
+    "geheimtipps",
+    "komoedie",
+    "90er",
+    "unter-100"
+   ]
+  },
+  {
+   "tmdbId": -10,
+   "sample": true,
+   "title": "Flüsterbeton",
+   "titleEn": "Whispering Concrete",
+   "originalTitle": "Flüsterbeton",
+   "year": 2009,
+   "runtime": 111,
+   "genres": [
+    "Thriller",
+    "Drama"
+   ],
+   "directors": [
+    "Jorin Eschbach"
+   ],
+   "cast": [
+    "Nele Vossberg",
+    "Tarek Aydın",
+    "Ruth Hollerbeck"
+   ],
+   "overview": "Eine Akustikerin hört in den Wänden eines leeren Hochhauses Gespräche, die erst morgen stattfinden.",
+   "tagline": "Diese Wände haben Ohren. Und einen Plan.",
+   "voteAverage": 7.5,
+   "fsk": "16",
+   "poster": "posters/fluesterbeton.webp",
+   "posterThumb": "posters/fluesterbeton-klein.webp",
+   "color": "#62686b",
+   "categories": [
+    "bestbewertet",
+    "thriller",
+    "drama",
+    "horror"
+   ]
+  },
+  {
+   "tmdbId": -11,
+   "sample": true,
+   "title": "Drachen über Detmold",
+   "titleEn": "Dragons over Detmold",
+   "originalTitle": "Drachen über Detmold",
+   "year": 2012,
+   "runtime": 104,
+   "genres": [
+    "Animation",
+    "Action"
+   ],
+   "directors": [
+    "Wiebke Stöver"
+   ],
+   "cast": [
+    "Jannis Pohl",
+    "Marlene Kipp",
+    "Horst Wedemeier"
+   ],
+   "overview": "Ein Ei im Fachwerk, eine überforderte Feuerwehr und ein Mädchen, das sich mit Schuppen auskennt.",
+   "tagline": "Die Feuerwehr ist informiert.",
+   "voteAverage": 7.3,
+   "fsk": "6",
+   "poster": "posters/drachen.webp",
+   "posterThumb": "posters/drachen-klein.webp",
+   "color": "#1d6a94",
+   "categories": [
+    "bestbewertet",
+    "animation",
+    "action"
+   ]
+  },
+  {
+   "tmdbId": -12,
+   "sample": true,
+   "title": "Eine außergewöhnlich lange Geschichte über sehr kurze Abende",
+   "titleEn": "An Unusually Long Story About Very Short Evenings",
+   "originalTitle": "Une histoire exceptionnellement longue sur des soirées très courtes",
+   "year": 1996,
+   "runtime": 143,
+   "genres": [
+    "Drama"
+   ],
+   "directors": [
+    "Armand Delacroix-Petit"
+   ],
+   "cast": [
+    "Solène Varga",
+    "Théo Lambertin",
+    "Inès Caradec"
+   ],
+   "overview": "Ein Freundeskreis versucht zwölf Jahre lang, sich auf einen Film zu einigen.",
+   "tagline": "Fangt schon mal ohne mich an.",
+   "voteAverage": 7,
+   "fsk": null,
+   "poster": null,
+   "posterThumb": null,
+   "color": "#8a4b2a",
+   "categories": [
+    "bestbewertet",
+    "drama",
+    "90er"
+   ]
+  }
+ ]
+}

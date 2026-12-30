@@ -42,3 +42,7 @@ next-env.d.ts
 /.idea/*
 
 
+
+# Filmrad: wird beim Build erzeugt, nie committen (TMDB-Daten)
+/public/filmrad/data/
+/filmrad-daten/
