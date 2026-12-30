@@ -107,7 +107,6 @@ footer { max-width: 640px; margin: 40px auto 0; padding: 0 20px calc(28px + env(
 .credits img { display: block; width: 108px; height: auto; }
 footer nav { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; }
 footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
-.todo { border-bottom: 2px dashed currentColor; }
 .noscript { padding: 0 20px; text-align: center; }
 
 /* Ersatzplakat, Schriftgröße relativ zur Plakatbreite */

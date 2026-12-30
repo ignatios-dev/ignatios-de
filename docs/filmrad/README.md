@@ -43,6 +43,8 @@ Deshalb darf `dangerous-clean-slate` in keinem der beiden auf `true` stehen.
 
 **Secrets:** `TMDB_API_KEY`, `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`. Alle vier nutzt schon `deploy.yml`.
 
+**Vor dem ersten Livegang:** In `app/datenschutz/page.tsx` die beiden gelb markierten Stellen (`<Offen>`) ausfüllen.
+
 **Erster Livegang:** Der Merge auf `main` startet beide Workflows. Bis der zweite fertig ist,
 meldet die Seite, dass keine Filme geladen werden konnten.
 
